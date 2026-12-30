@@ -29,6 +29,7 @@ export interface FileListItem {
   remaining_downloads?: number | null
   used_count?: number
   file_hash?: string | null
+  uploader_ip?: string | null
 }
 
 export interface AdminFileViewItem extends FileListItem {

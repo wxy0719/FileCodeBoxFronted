@@ -421,6 +421,11 @@
             </td>
             <td class="px-6 py-4 whitespace-nowrap">
               <span class="text-sm" :class="[primaryTextClass]">
+                {{ file.uploader_ip || '-' }}
+              </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span class="text-sm" :class="[primaryTextClass]">
                 {{ file.displayExpiredAt }}
               </span>
             </td>
@@ -1201,6 +1206,7 @@ const fileTableHeaders = computed(() => [
   t('fileManage.headers.type'),
   t('fileManage.headers.size'),
   t('fileManage.headers.usage'),
+  t('fileManage.headers.ip'),
   t('fileManage.headers.expiration'),
   t('fileManage.headers.status'),
   t('fileManage.headers.actions')
@@ -1335,6 +1341,7 @@ const detailOverviewItems = computed<DetailInfoItem[]>(() => {
     { label: t('fileManage.createdAt'), value: file.displayCreatedAt },
     { label: t('fileManage.headers.size'), value: file.displaySize },
     { label: t('fileManage.headers.usage'), value: file.displayUsage },
+    { label: t('fileManage.headers.ip'), value: formatDetailValue(file.uploader_ip), mono: true },
     {
       label: t('fileManage.remainingDownloads'),
       value:

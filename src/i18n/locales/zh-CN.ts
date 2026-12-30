@@ -713,6 +713,7 @@ export default {
       type: '类型',
       size: '大小',
       usage: '取件',
+      ip: '上传者 IP',
       status: '状态',
       description: '描述',
       expiration: '过期时间',
