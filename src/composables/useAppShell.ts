@@ -1,6 +1,7 @@
 import { computed, onMounted, onUnmounted, provide } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { AUTH_EVENTS } from '@/services'
+import { resolveSetupPath } from '@/utils/share-url'
 import { ROUTES } from '@/constants'
 import { useTheme } from './useTheme'
 import { usePublicConfigBootstrap } from './usePublicConfigBootstrap'
@@ -39,15 +40,16 @@ export function useAppShell() {
   }
 
   const handleSetupRequired = (event: Event) => {
-    const setupPath =
+    const rawPath =
       event instanceof CustomEvent && typeof event.detail?.setupPath === 'string'
         ? event.detail.setupPath
         : '/setup'
+    const setupPath = resolveSetupPath(rawPath)
 
     if (
       !setupPath ||
       setupRedirecting ||
-      window.location.pathname.replace(/\/+$/, '') === setupPath
+      window.location.pathname.replace(/\/+$/, '') === setupPath.replace(/\/+$/, '')
     ) {
       return
     }

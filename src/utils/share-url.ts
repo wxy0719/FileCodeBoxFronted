@@ -1,8 +1,9 @@
 import { apiBaseURL } from '@/services/client'
 
-const getApiOrigin = () => {
-  if (!apiBaseURL) return window.location.origin
-  return new URL(apiBaseURL, window.location.origin).origin
+const getApiPrefix = () => {
+  if (!apiBaseURL) return ''
+  const url = new URL(apiBaseURL, window.location.origin)
+  return url.pathname.replace(/\/+$/, '')
 }
 
 export function buildAbsoluteUrl(path: string): string {
@@ -11,11 +12,21 @@ export function buildAbsoluteUrl(path: string): string {
   }
 
   const normalizedPath = path.startsWith('/') ? path : `/${path}`
-  return `${getApiOrigin()}${normalizedPath}`
+  return `${window.location.origin}${getApiPrefix()}${normalizedPath}`
 }
 
 export function buildRetrieveUrl(code: string): string {
-  return `${window.location.origin}/#/?code=${code}`
+  const basePath = window.location.pathname.endsWith('/')
+    ? window.location.pathname
+    : `${window.location.pathname}/`
+  return `${window.location.origin}${basePath}#/?code=${code}`
+}
+
+export function resolveSetupPath(rawPath: string): string {
+  if (!rawPath || /^https?:\/\//i.test(rawPath)) return rawPath
+  const prefix = getApiPrefix()
+  if (!prefix || rawPath === prefix || rawPath.startsWith(`${prefix}/`)) return rawPath
+  return `${prefix}${rawPath.startsWith('/') ? rawPath : `/${rawPath}`}`
 }
 
 export function buildDownloadUrl(downloadUrl: string | null): string {

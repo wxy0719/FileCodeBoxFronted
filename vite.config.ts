@@ -33,6 +33,7 @@ const buildVersion = process.env.VITE_APP_VERSION || packageMetadata.version
 const buildCommit = resolveGitCommit()
 
 export default defineConfig({
+  base: process.env.VITE_BASE || '/',
   define: {
     __APP_VERSION__: JSON.stringify(buildVersion),
     __GIT_COMMIT__: JSON.stringify(buildCommit)
