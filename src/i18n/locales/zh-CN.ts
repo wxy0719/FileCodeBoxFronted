@@ -714,6 +714,7 @@ export default {
       size: '大小',
       usage: '取件',
       ip: '上传者 IP',
+      uploadTime: '上传时间',
       status: '状态',
       description: '描述',
       expiration: '过期时间',

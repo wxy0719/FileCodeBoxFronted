@@ -426,6 +426,11 @@
             </td>
             <td class="px-6 py-4 whitespace-nowrap">
               <span class="text-sm" :class="[primaryTextClass]">
+                {{ formatTimestamp(file.created_at) }}
+              </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span class="text-sm" :class="[primaryTextClass]">
                 {{ file.displayExpiredAt }}
               </span>
             </td>
@@ -1207,6 +1212,7 @@ const fileTableHeaders = computed(() => [
   t('fileManage.headers.size'),
   t('fileManage.headers.usage'),
   t('fileManage.headers.ip'),
+  t('fileManage.headers.uploadTime'),
   t('fileManage.headers.expiration'),
   t('fileManage.headers.status'),
   t('fileManage.headers.actions')

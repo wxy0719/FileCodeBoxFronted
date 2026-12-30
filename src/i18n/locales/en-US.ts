@@ -726,6 +726,7 @@ export default {
       size: 'Size',
       usage: 'Retrievals',
       ip: 'Uploader IP',
+      uploadTime: 'Uploaded At',
       status: 'Status',
       description: 'Description',
       expiration: 'Expiration',
